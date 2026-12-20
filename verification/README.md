@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `4992606198b6e446c0b9f12ada4b6b84533abc79`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `424cc1f7d8b9bd9a4a7a4452df4317cf79f5267f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为纯 K OpenEXR 魔数、版本标志、dataWindow 包围盒与通道像素类型(HALF/FLOAT/UINT)解析器，计算扫描线字节占用。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 2 个，为假的有 22 个。
 - 输入边界为魔数、dataWindow 边界、压缩算法枚举(0..8)与通道格式共 32 组 EXR 验证。
