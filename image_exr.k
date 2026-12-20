@@ -1,7 +1,7 @@
 namespace image_exr;
 
 import std;
-import .internal.core;
+import .internal.image_exr_core;
 
 struct ExrHeader {
     magic_ok:      bool = true,
@@ -44,8 +44,8 @@ fn read_channels(req: ExrHeader&) -> ExrChannels {
     if w > 16384 || h > 16384 {
         return ExrChannels { ok: false, rc: 2, .. };
     }
-    let bpc = core::pixel_type_bytes(req.pixel_type);
-    if !core::valid_compression(req.compression) || bpc == 0 || req.channel_count <= 0 || req.channel_count > 16 {
+    let bpc = image_exr_core::pixel_type_bytes(req.pixel_type);
+    if !image_exr_core::valid_compression(req.compression) || bpc == 0 || req.channel_count <= 0 || req.channel_count > 16 {
         return ExrChannels { ok: false, rc: 3, .. };
     }
     let bpp = req.channel_count * bpc;

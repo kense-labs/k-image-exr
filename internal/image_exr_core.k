@@ -1,4 +1,4 @@
-namespace core;
+namespace image_exr_core;
 
 import std;
 
