@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K OpenEXR 魔数、版本标志、dataWindow 包围盒与通道像素类型(HALF/FLOAT/UINT)解析器，计算扫描线字节占用。",
+  "domain": "魔数、dataWindow 边界、压缩算法枚举(0..8)与通道格式共 32 组 EXR 验证。",
+  "mutant": [
+    "    if req.x_max < req.x_min || req.y_max < req.y_min {",
+    "    if req.x_max <= req.x_min || req.y_max < req.y_min {"
+  ]
+}
