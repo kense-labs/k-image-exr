@@ -24,7 +24,7 @@ struct ExrChannels {
     scanline_bytes:  i64  = 0,
 }
 
-fn exr_diagnostic(rc: i64) -> const u8[:] {
+inline fn exr_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_exr_magic_or_version"; }
     if rc == 2 { return "invalid_data_window"; }
@@ -32,7 +32,7 @@ fn exr_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn read_channels(req: ExrHeader&) -> ExrChannels {
+inline fn read_channels(req: ExrHeader&) -> ExrChannels {
     if !req.magic_ok || req.version != 2 {
         return ExrChannels { ok: false, rc: 1, .. };
     }
